@@ -611,6 +611,79 @@
       .popup-submit-btn { width: 100%; }
     }
 
+    /* ── EXIT-INTENT FALLBACK MODAL ── */
+    .exit-overlay {
+      display: none; position: fixed; inset: 0; z-index: 600;
+      background: rgba(17,26,19,0.6); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .exit-overlay.open { display: flex; }
+    .exit-modal {
+      background: var(--white); border-radius: 28px;
+      width: 100%; max-width: 440px; overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.3);
+      animation: modalIn 0.4s cubic-bezier(0.34,1.4,0.64,1) both;
+      position: relative; text-align: center;
+    }
+    .exit-modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--white);
+      cursor: pointer; font-size: 0.95rem; color: var(--text-muted);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s; z-index: 1;
+    }
+    .exit-modal-close:hover { background: var(--bg-alt); }
+    .exit-banner {
+      background: linear-gradient(135deg, #14532d 0%, var(--green) 100%);
+      padding: 2.5rem 2rem 2rem; position: relative; overflow: hidden;
+    }
+    .exit-banner::before {
+      content: '15%'; position: absolute;
+      font-family: 'Bebas Neue', sans-serif; font-size: 10rem;
+      color: rgba(255,255,255,0.06); line-height: 1;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      pointer-events: none; white-space: nowrap;
+    }
+    .exit-emoji { font-size: 2.5rem; position: relative; }
+    .exit-banner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem,5vw,2.8rem); color: var(--white);
+      line-height: 1; letter-spacing: 0.03em;
+      margin: 0.5rem 0 0.4rem; position: relative;
+    }
+    .exit-banner h2 span { color: var(--gold); }
+    .exit-banner p { color: rgba(255,255,255,0.75); font-size: 0.88rem; position: relative; }
+    .exit-body { padding: 1.8rem 2rem 2rem; }
+    .exit-code-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.6rem; }
+    .exit-code {
+      background: var(--bg-alt); border: 2px dashed var(--green-light);
+      border-radius: 14px; padding: 0.9rem 1.5rem; margin-bottom: 1.2rem;
+      font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem;
+      color: var(--green); letter-spacing: 0.14em; cursor: pointer;
+      transition: background 0.2s; position: relative;
+    }
+    .exit-code:hover { background: rgba(22,101,52,0.08); }
+    .exit-copy-hint { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .exit-copied { font-size: 0.8rem; color: var(--green-mid); font-weight: 600; height: 1.2em; display: block; margin-bottom: 0.6rem; opacity: 0; transition: opacity 0.3s; }
+    .exit-copied.show { opacity: 1; }
+    .exit-shop-btn {
+      width: 100%; padding: 1rem; background: var(--green); color: var(--white);
+      border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s; letter-spacing: 0.04em;
+    }
+    .exit-shop-btn:hover { background: var(--green-mid); }
+    .exit-no-thanks {
+      display: block; margin-top: 0.9rem;
+      font-size: 0.78rem; color: var(--text-muted); cursor: pointer;
+      background: none; border: none; font-family: 'DM Sans', sans-serif;
+      text-decoration: underline; text-underline-offset: 2px;
+    }
+    .exit-no-thanks:hover { color: var(--text); }
+    .exit-timer { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; }
+    .exit-timer strong { color: var(--green-mid); font-variant-numeric: tabular-nums; }
+
     /* ── FOOTER ── */
     footer { border-top: 1px solid var(--border); padding: 3rem 5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; background: var(--bg); }
     .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--green); letter-spacing: 0.06em; text-decoration: none; }
@@ -1791,6 +1864,27 @@
 </div>
 
 <!-- ═══ FOOTER ═══ -->
+<!-- ═══ EXIT-INTENT FALLBACK MODAL ═══ -->
+<div class="exit-overlay" id="exitOverlay" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+  <div class="exit-modal">
+    <button class="exit-modal-close" onclick="closeExitModal(true)" aria-label="Close">✕</button>
+    <div class="exit-banner">
+      <div class="exit-emoji">⛳</div>
+      <h2 id="exit-title">Before you go,<br>take <span>15% off</span></h2>
+      <p>No email needed — just use this code at checkout.</p>
+    </div>
+    <div class="exit-body">
+      <div class="exit-code-label">Your discount code</div>
+      <div class="exit-code" id="exitCode" onclick="copyExitCode()" role="button" tabindex="0" aria-label="Copy discount code PUTT15">PUTT15</div>
+      <div class="exit-copy-hint">Click to copy</div>
+      <span class="exit-copied" id="exitCopied">✓ Copied to clipboard!</span>
+      <div class="exit-timer">Code expires in <strong id="exitCountdown">10:00</strong></div>
+      <button class="exit-shop-btn" onclick="closeExitModal(false); openCheckout();">Shop Now — Use PUTT15</button>
+      <button class="exit-no-thanks" onclick="closeExitModal(true)">No thanks, I don't want 15% off</button>
+    </div>
+  </div>
+</div>
+
 <footer role="contentinfo">
   <a href="/" class="footer-logo">The <span>PRO</span>SIDE</a>
   <p>© 2025 The Pro Side. All rights reserved. | Golf Putting Training Aid</p>
@@ -1862,6 +1956,35 @@
   function closeCheckout() {
     document.getElementById('checkoutOverlay').classList.remove('open');
     document.body.style.overflow = '';
+    maybeTrackAbandonedCart();
+  }
+
+  // Track cart abandonment: fires if user entered an email but didn't complete purchase
+  let _purchaseCompleted = false;
+  let _abandonmentSent   = false;
+
+  function maybeTrackAbandonedCart() {
+    if (_purchaseCompleted || _abandonmentSent) return;
+    const email = document.getElementById('ck-email')?.value.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+    _abandonmentSent = true;
+
+    const subtotal = qty * UNIT_PRICE;
+    const shipping  = subtotal >= SHIPPING_THRESHOLD ? 0 : 599;
+    const total     = subtotal + shipping;
+
+    fetch('/api/abandoned-cart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email,
+        firstName: document.getElementById('ck-fname')?.value.trim() || '',
+        color: selectedColor,
+        quantity: qty,
+        total: (total / 100).toFixed(2),
+        discountCode: 'PUTT15',
+      }),
+    }).catch(function () {}); // fire-and-forget; silent fail is fine
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -1966,6 +2089,7 @@
       });
       if (error) { showCheckoutError(error.message); setCheckoutLoading(false); }
       else if (paymentIntent.status === 'succeeded') {
+        _purchaseCompleted = true;
         const ref = document.getElementById('orderRef');
         if (ref) ref.textContent = '#TPS-' + paymentIntent.id.slice(-6).toUpperCase();
         document.getElementById('checkoutForm').style.display = 'none';
@@ -2698,6 +2822,93 @@
         err.style.display = 'block';
       }
     };
+  })();
+</script>
+
+<script>
+  /* ── EXIT-INTENT FALLBACK ──
+     Fires only after the email popup has been dismissed (not subscribed).
+     Uses mouseleave (desktop) + a short delay guard to avoid false triggers. */
+  (function () {
+    const EXIT_KEY  = 'proside-exit-shown';
+    const EMAIL_KEY = 'proside-email-dismissed';
+    let exitShown   = false;
+    let countdown   = 600; // 10 min in seconds
+    let countdownId = null;
+
+    function canShow() {
+      // Only show if: email popup was dismissed (not subscribed) AND exit not yet shown this session
+      return sessionStorage.getItem(EMAIL_KEY) === '1'
+          && !sessionStorage.getItem(EXIT_KEY)
+          && !exitShown;
+    }
+
+    function showExitModal() {
+      if (!canShow()) return;
+      exitShown = true;
+      sessionStorage.setItem(EXIT_KEY, '1');
+      document.getElementById('exitOverlay').classList.add('open');
+      startCountdown();
+    }
+
+    function startCountdown() {
+      const el = document.getElementById('exitCountdown');
+      countdownId = setInterval(function () {
+        countdown--;
+        if (countdown <= 0) {
+          clearInterval(countdownId);
+          closeExitModal(true);
+          return;
+        }
+        const m = Math.floor(countdown / 60);
+        const s = countdown % 60;
+        if (el) el.textContent = m + ':' + String(s).padStart(2, '0');
+      }, 1000);
+    }
+
+    // Desktop: mouse leaving toward top of viewport
+    let leaveTimer = null;
+    document.addEventListener('mouseleave', function (e) {
+      if (e.clientY < 10) {
+        leaveTimer = setTimeout(function () { showExitModal(); }, 400);
+      }
+    });
+    document.addEventListener('mouseenter', function () {
+      clearTimeout(leaveTimer);
+    });
+
+    // Mobile: back-button intent — visibilitychange (tab switch / home button)
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') return;
+      // Small delay to distinguish quick tab-switch from real exit
+      setTimeout(function () {
+        if (document.visibilityState === 'visible') showExitModal();
+      }, 300);
+    });
+
+    window.closeExitModal = function (permanent) {
+      clearInterval(countdownId);
+      document.getElementById('exitOverlay').classList.remove('open');
+      if (permanent) sessionStorage.setItem(EXIT_KEY, '1');
+    };
+
+    window.copyExitCode = function () {
+      try { navigator.clipboard.writeText('PUTT15'); } catch (e) {}
+      var copied = document.getElementById('exitCopied');
+      if (copied) { copied.classList.add('show'); setTimeout(function () { copied.classList.remove('show'); }, 2500); }
+    };
+
+    // Keyboard: Enter/Space on exit-code div
+    var codeEl = document.getElementById('exitCode');
+    if (codeEl) {
+      codeEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyExitCode(); }
+      });
+    }
+
+    // Close on overlay click
+    var overlay = document.getElementById('exitOverlay');
+    if (overlay) overlay.addEventListener('click', function (e) { if (e.target === this) closeExitModal(true); });
   })();
 </script>
 
