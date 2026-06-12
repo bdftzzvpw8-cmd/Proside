@@ -11,6 +11,8 @@
   <meta name="robots" content="index, follow">
   <meta name="author" content="The Pro Side">
   <link rel="canonical" href="https://www.theproside.com/">
+  <!-- Set your Stripe publishable key here (pk_live_... or pk_test_...) -->
+  <meta name="stripe-key" content="YOUR_STRIPE_PUBLISHABLE_KEY_HERE">
 
   <!-- ═══ OPEN GRAPH (Facebook, LinkedIn) ═══ -->
   <meta property="og:type" content="website">
@@ -1647,7 +1649,7 @@
     </div>
     <div class="checkout-body" id="checkoutForm">
       <div class="api-notice" id="apiNotice">
-        ⚠️ <span>Add your Stripe Publishable Key to <code>STRIPE_KEY</code> in the script to activate live payments.</span>
+        ⚠️ <span>Add your Stripe Publishable Key to the <code>&lt;meta name="stripe-key"&gt;</code> tag in the HTML head to activate live payments.</span>
       </div>
       <div class="order-summary">
         <img src="" id="checkoutThumb" alt="The Pro Side putting trainer" class="order-thumb" />
@@ -1803,8 +1805,7 @@
 
   // ══════════════════════════════════════
   // STRIPE CHECKOUT
-  // Replace STRIPE_KEY with your pk_live_... or pk_test_... key
-  const STRIPE_KEY = 'YOUR_STRIPE_PUBLISHABLE_KEY_HERE';
+  const STRIPE_KEY = document.querySelector('meta[name="stripe-key"]')?.content || '';
   const UNIT_PRICE = 2900;
   const SHIPPING_THRESHOLD = 5000;
 
