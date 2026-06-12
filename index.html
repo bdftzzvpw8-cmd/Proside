@@ -694,6 +694,101 @@
     .footer-links a:hover { color: var(--green); }
 
 
+    /* ── VISUAL IMPROVEMENTS ── */
+
+    /* Responsive type scale — hero title too large on small screens */
+    @media (max-width: 600px) {
+      .hero-title { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+      .btn-primary { font-size: 0.82rem; padding: 0.9rem 1.6rem; }
+      .hero-actions { gap: 1rem; }
+      .buy-price-big { font-size: 4rem; }
+    }
+
+    /* Hero stats — stack vertically on mobile */
+    @media (max-width: 600px) {
+      .hero-stats { flex-direction: row; flex-wrap: wrap; gap: 1.2rem 2rem; }
+    }
+
+    /* Product price — scale down on mobile */
+    @media (max-width: 600px) {
+      .price { font-size: 2.6rem; }
+    }
+
+    /* Science strip — add mid-breakpoint before it collapses at 900 */
+    @media (max-width: 1060px) and (min-width: 901px) {
+      .science-strip { gap: 2.5rem; padding: 3rem; }
+    }
+
+    /* Product images — consistent aspect-ratio, better mobile sizing */
+    .product-images img { aspect-ratio: 4/3; height: auto; }
+    .product-images img:first-child { aspect-ratio: 16/10; height: auto; }
+    @media (max-width: 600px) {
+      .product-images img { aspect-ratio: 4/3; }
+      .product-images img:first-child { aspect-ratio: 4/3; }
+    }
+
+    /* How-it-works step numbers — more visible */
+    .how-card::before {
+      font-size: 8rem;
+      color: rgba(22,101,52,0.09);
+      top: -18px; right: 16px;
+    }
+    .how-card .how-step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--green); color: var(--white);
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem;
+    }
+
+    /* Urgency / social proof badge near product price */
+    .product-badge-row {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.8rem; flex-wrap: wrap;
+    }
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+    }
+    .badge-bestseller {
+      background: rgba(217,119,6,0.12); color: var(--gold);
+      border: 1px solid rgba(217,119,6,0.25);
+    }
+    .badge-instock {
+      background: rgba(22,101,52,0.1); color: var(--green-mid);
+      border: 1px solid rgba(22,163,74,0.25);
+    }
+
+    /* Price sub-line — "one-time investment" framing */
+    .price-framing {
+      font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;
+      font-style: italic;
+    }
+
+    /* Sticky bar social proof count */
+    .sticky-bar-social {
+      font-size: 0.7rem; color: var(--text-muted); margin-top: 0.15rem;
+      white-space: nowrap;
+    }
+
+    /* Hero badge — slightly more prominent */
+    .hero-badge {
+      background: rgba(34,197,94,0.13);
+      padding: 0.5rem 1.2rem;
+      font-size: 0.82rem;
+    }
+
+    /* Section rhythm — slightly tighter on alternating sections */
+    .faq-section { padding: 5rem 5rem; }
+    @media (max-width: 900px) { .faq-section { padding: 3.5rem 1.5rem; } }
+
+    /* Verified purchase badge on test-cards — already in CSS, activate styling */
+    .test-card .verified::before { content: '✓'; margin-right: 2px; }
+
+    /* Blog card read-more arrow — visible accent */
+    .blog-read-more svg { display: inline-block; vertical-align: middle; }
+
     /* ── PERFORMANCE ── */
     img { image-rendering: auto; }
     .hero-img-wrap img { content-visibility: auto; }
@@ -1218,16 +1313,19 @@
   <p class="section-sub">No technology. No subscription. Just deliberate practice with a golf hole reducer that rewires your muscle memory.</p>
   <div class="how-grid">
     <article class="how-card" data-num="1">
+      <div class="how-step-num" aria-hidden="true">1</div>
       <div class="how-icon" aria-hidden="true">⛳</div>
       <h3>Drop It In the Cup</h3>
       <p>Place The Pro Side golf cup insert directly into any standard 4.25-inch hole on a putting green. No tools, no setup — it fits perfectly and stays put.</p>
     </article>
     <article class="how-card" data-num="2">
+      <div class="how-step-num" aria-hidden="true">2</div>
       <div class="how-icon" aria-hidden="true">🎯</div>
       <h3>Train the Smaller Target</h3>
       <p>Putt at the reduced opening. Your brain adapts to the smaller golf hole, sharpening your aim, tempo, and face angle on every stroke.</p>
     </article>
     <article class="how-card" data-num="3">
+      <div class="how-step-num" aria-hidden="true">3</div>
       <div class="how-icon" aria-hidden="true">🏆</div>
       <h3>Remove &amp; Drain More Putts</h3>
       <p>On the course, the regulation cup feels twice as large. You'll step up with confidence and make putts you used to miss.</p>
@@ -1299,10 +1397,15 @@
       <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcB" alt="Three Pro Side putting trainers in teal, white and yellow colors" width="600" height="800" loading="lazy" />
     </div>
     <div class="product-info">
+      <div class="product-badge-row">
+        <span class="badge-pill badge-bestseller">⭐ Best Seller</span>
+        <span class="badge-pill badge-instock">● In Stock</span>
+      </div>
       <div class="price-block">
         <div class="price-label">Starting At</div>
         <div class="price">$29</div>
-        <div class="price-sub">Free shipping on orders over $50</div>
+        <div class="price-framing">One-time investment · Lifetime training tool</div>
+        <div class="price-sub">Free shipping on orders over $50 · Ships in 3–5 business days</div>
       </div>
       <div class="color-options">
         <h4>Choose Your Color</h4>
@@ -1581,7 +1684,7 @@
       <!-- Post 1 -->
       <article class="blog-card" onclick="openPost('post1')" style="cursor:pointer;" itemscope itemtype="https://schema.org/BlogPosting">
         <div class="blog-card-img-wrap">
-          <img class="blog-card-img" id="blogImg1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcA" alt="Golfer practicing putting on a green with a putting hole reducer" loading="eager" itemprop="image" />
+          <img class="blog-card-img" id="blogImg1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcA" alt="Golfer practicing putting on a green with a putting hole reducer" loading="lazy" itemprop="image" />
         </div>
         <div class="blog-card-body">
           <span class="blog-tag">Practice Drills</span>
@@ -1597,7 +1700,7 @@
       <!-- Post 2 -->
       <article class="blog-card" onclick="openPost('post2')" style="cursor:pointer;" itemscope itemtype="https://schema.org/BlogPosting">
         <div class="blog-card-img-wrap">
-          <img class="blog-card-img" id="blogImg2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcB" alt="Selection of golf putting training aids laid out on a putting green" loading="eager" itemprop="image" />
+          <img class="blog-card-img" id="blogImg2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcB" alt="Selection of golf putting training aids laid out on a putting green" loading="lazy" itemprop="image" />
         </div>
         <div class="blog-card-body">
           <span class="blog-tag">Gear Reviews</span>
@@ -1613,7 +1716,7 @@
       <!-- Post 3 -->
       <article class="blog-card" onclick="openPost('post3')" style="cursor:pointer;" itemscope itemtype="https://schema.org/BlogPosting">
         <div class="blog-card-img-wrap">
-          <img class="blog-card-img" id="blogImg3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcD" alt="Diagram showing a smaller golf hole target versus a standard 4.25 inch cup" loading="eager" itemprop="image" />
+          <img class="blog-card-img" id="blogImg3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcD" alt="Diagram showing a smaller golf hole target versus a standard 4.25 inch cup" loading="lazy" itemprop="image" />
         </div>
         <div class="blog-card-body">
           <span class="blog-tag">The Science</span>
@@ -1629,7 +1732,7 @@
       <!-- Post 4 -->
       <article class="blog-card" onclick="openPost('post4')" style="cursor:pointer;" itemscope itemtype="https://schema.org/BlogPosting">
         <div class="blog-card-img-wrap">
-          <img class="blog-card-img" id="blogImg4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcB" alt="Gift-wrapped golf training aid — best golf gifts for dad" loading="eager" itemprop="image" />
+          <img class="blog-card-img" id="blogImg4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcB" alt="Gift-wrapped golf training aid — best golf gifts for dad" loading="lazy" itemprop="image" />
         </div>
         <div class="blog-card-body">
           <span class="blog-tag">Gift Guide</span>
@@ -1645,7 +1748,7 @@
       <!-- Post 5 -->
       <article class="blog-card" onclick="openPost('post5')" style="cursor:pointer;" itemscope itemtype="https://schema.org/BlogPosting">
         <div class="blog-card-img-wrap">
-          <img class="blog-card-img" id="blogImg5" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcA" alt="Tour pro golfer practicing putting drills on a practice green" loading="eager" itemprop="image" />
+          <img class="blog-card-img" id="blogImg5" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcA" alt="Tour pro golfer practicing putting drills on a practice green" loading="lazy" itemprop="image" />
         </div>
         <div class="blog-card-body">
           <span class="blog-tag">Tour Insights</span>
@@ -1661,7 +1764,7 @@
       <!-- Post 6 -->
       <article class="blog-card" onclick="openPost('post6')" style="cursor:pointer;" itemscope itemtype="https://schema.org/BlogPosting">
         <div class="blog-card-img-wrap">
-          <img class="blog-card-img" id="blogImg6" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcD" alt="Golfer reading a putt on a practice green focusing on distance control" loading="eager" itemprop="image" />
+          <img class="blog-card-img" id="blogImg6" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mirror="psSrcD" alt="Golfer reading a putt on a practice green focusing on distance control" loading="lazy" itemprop="image" />
         </div>
         <div class="blog-card-body">
           <span class="blog-tag">Handicap Tips</span>
@@ -1849,6 +1952,7 @@
     <div>
       <div class="sticky-bar-name">The Pro Side</div>
       <div class="sticky-bar-stars">★★★★★ <span style="color:var(--text-muted);font-size:0.72rem;font-weight:500;">5.0</span></div>
+      <div class="sticky-bar-social" id="stickySocial">500+ golfers training smarter</div>
       <div class="sticky-bar-price" id="stickyPrice">$29</div>
     </div>
   </div>
@@ -2233,9 +2337,11 @@
         document.getElementById(`cnt${s}`).textContent = c;
       }
 
-      // Sticky bar stars
+      // Sticky bar stars + social proof count
       const stickyStars = document.querySelector('.sticky-bar-stars');
       if (stickyStars) stickyStars.innerHTML = '★★★★★'.slice(0, Math.round(avg)) + ' <span style="color:var(--text-muted);font-size:0.72rem;font-weight:500;">' + avgStr + '</span>';
+      const stickySocial = document.getElementById('stickySocial');
+      if (stickySocial && count > 0) stickySocial.textContent = count + ' golfer' + (count !== 1 ? 's' : '') + ' training smarter';
     }
 
     function renderStars(container, avg, cls) {
